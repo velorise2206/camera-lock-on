@@ -1,4 +1,4 @@
-//? if fabric && >=1.21.11 && <=26.3 {
+//? if fabric && >=1.21.11 {
 package com.velorise.cameralockon;
 
 import net.fabricmc.loader.api.FabricLoader;

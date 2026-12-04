@@ -344,7 +344,10 @@ public final class ProjectileWeaponManagerScreen extends Screen {
     }
 
     @Override
-//? if >=1.21.1 {
+//? if >=26.4 {
+//    public void extractBackground(GuiGraphicsExtractor graphics) {
+//        super.extractBackground(graphics);
+//?} elif >=1.21.1 {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
 //?} else {
@@ -357,7 +360,14 @@ public final class ProjectileWeaponManagerScreen extends Screen {
     }
 
     @Override
+//? if >=26.4 {
+//    public void extractRenderState(GuiGraphicsExtractor graphics) {
+//        int mouseX = graphics.mouseX();
+//        int mouseY = graphics.mouseY();
+//        float partialTick = graphics.partialTicks();
+//?} else {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+//?}
         // In >=1.21.11, Screen.renderWithTooltipAndSubtitles renders background prior to render(); setColor removed in 1.21.4.
 //? if >=1.21.1 && <1.21.11 {
 //        this.renderBackground(graphics, mouseX, mouseY, partialTick);
@@ -366,7 +376,11 @@ public final class ProjectileWeaponManagerScreen extends Screen {
 //        this.renderBackground(graphics);
 //        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
 //?}
+//? if >=26.4 {
+//        super.extractRenderState(graphics);
+//?} else {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+//?}
 
         int top = (this.height - PANEL_HEIGHT) / 2;
         graphics.centeredText(this.font, "Manual Projectile Weapons", this.width / 2, top + 9, 0xFFFFFFFF);

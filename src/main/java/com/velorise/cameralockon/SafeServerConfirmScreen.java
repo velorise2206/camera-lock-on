@@ -199,7 +199,10 @@ public class SafeServerConfirmScreen extends Screen {
     }
 
     @Override
-//? if >=1.21.1 {
+//? if >=26.4 {
+//    public void extractBackground(GuiGraphicsExtractor graphics) {
+//        super.extractBackground(graphics);
+//?} elif >=1.21.1 {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
 //?} else {
@@ -212,13 +215,26 @@ public class SafeServerConfirmScreen extends Screen {
     }
 
     @Override
+//? if >=26.4 {
+//    public void extractRenderState(GuiGraphicsExtractor graphics) {
+//        int mouseX = graphics.mouseX();
+//        int mouseY = graphics.mouseY();
+//        float partialTick = graphics.partialTicks();
+//?} else {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-//? if >=1.21.1 {
+//?}
+//? if >=26.4 {
+//        this.extractBackground(graphics);
+//?} elif >=1.21.1 {
         this.extractBackground(graphics, mouseX, mouseY, partialTick);
 //?} elif <1.21.1 {
 //        this.renderBackground(graphics);
 //?}
+//? if >=26.4 {
+//        super.extractRenderState(graphics);
+//?} else {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+//?}
 
         int top = (this.height - PANEL_HEIGHT) / 2;
         graphics.centeredText(this.font, this.title, this.width / 2, top + 10, 0xFFFFFFFF);

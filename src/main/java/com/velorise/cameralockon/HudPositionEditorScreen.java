@@ -50,7 +50,10 @@ public class HudPositionEditorScreen extends Screen {
     }
 
     @Override
-//? if >=1.21.1 {
+//? if >=26.4 {
+//    public void extractBackground(GuiGraphicsExtractor graphics) {
+//        super.extractBackground(graphics);
+//?} elif >=1.21.1 {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
 //?} else {
@@ -61,7 +64,14 @@ public class HudPositionEditorScreen extends Screen {
     }
 
     @Override
+//? if >=26.4 {
+//    public void extractRenderState(GuiGraphicsExtractor graphics) {
+//        int mouseX = graphics.mouseX();
+//        int mouseY = graphics.mouseY();
+//        float partialTick = graphics.partialTicks();
+//?} else {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+//?}
         // In >=1.21.11, Screen.renderWithTooltipAndSubtitles renders background prior to render().
 //? if >=1.21.1 && <1.21.11 {
 //        this.renderBackground(graphics, mouseX, mouseY, partialTick);

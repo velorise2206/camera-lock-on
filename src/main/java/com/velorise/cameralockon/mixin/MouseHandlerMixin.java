@@ -1,4 +1,4 @@
-//? if =26.3 {
+//? if >=26.3 {
 package com.velorise.cameralockon.mixin;
 
 import com.velorise.cameralockon.LockOnController;

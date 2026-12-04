@@ -1,4 +1,4 @@
-//? if fabric && >=26.3 && <=26.3 {
+//? if fabric && >=26.3 {
 package com.velorise.cameralockon;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -56,11 +56,19 @@ public final class CameraLockOn implements ClientModInitializer {
             TargetOutlineController.tick();
         });
 
+        //? if >=26.4 {
+        //HudElementRegistry.attachElementAfter(
+        //        VanillaHudElements.CHAT,
+        //        Identifier.fromNamespaceAndPath(MODID, "hud"),
+        //        LockOnHudRenderer::render
+        //);
+        //?} else {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.CHAT,
                 Identifier.fromNamespaceAndPath(MODID, "hud"),
                 (graphics, tickCounter) -> LockOnHudRenderer.render(graphics)
         );
+        //?}
 
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             if (level.isClientSide() && entity instanceof LivingEntity living) {

@@ -1,7 +1,7 @@
 plugins {
 	id("dev.kikugie.stonecutter")
-	id("net.fabricmc.fabric-loom") version "1.18-SNAPSHOT" apply false
-	id("net.fabricmc.fabric-loom-remap") version "1.18-SNAPSHOT" apply false
+	id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" apply false
+	id("net.fabricmc.fabric-loom-remap") version "1.19-SNAPSHOT" apply false
 	id("net.neoforged.moddev") version "2.0.148" apply false
 	id("net.neoforged.moddev.legacyforge") version "2.0.148" apply false
 	id("net.minecraftforge.gradle") version "7.0.40" apply false
@@ -57,6 +57,12 @@ stonecutter parameters {
 				replace(pattern, older, "(?!)", "never")
 			}
 		}
+	}
+
+	// Forward API renames for 26.4+
+	replacements.regex(current.parsed >= "26.4") {
+		replace("net\\.minecraft\\.client\\.renderer\\.RenderPipelines\\.GUI_TEXTURED", "net.minecraft.client.gui.GuiPipeline.TEXTURED", "(?!)", "never")
+		replace("\\bMth\\.clamp\\(", "Math.clamp(", "(?!)", "never")
 	}
 }
 

@@ -11,6 +11,7 @@ echo =====================================================================
 echo               CAMERA LOCK-ON - STONECUTTER CLIENT LAUNCHER
 echo =====================================================================
 echo      1) Fabric 26.3      (26.3)
+echo     18) Fabric 26.4      (26.4)
 echo      2) NeoForge 26.3    (26.3-neoforge)
 echo      3) Forge 26.3       (26.3-forge)
 echo      4) Fabric 26.2      (26.2)
@@ -30,7 +31,7 @@ echo     17) Forge 1.20.1     (1.20.1-forge)
 echo.
 echo      0) Exit
 echo ---------------------------------------------------------------------
-set /p "CHOICE=Select an option [1-17 or target name]: "
+set /p "CHOICE=Select an option [1-18 or target name]: "
 
 :HANDLE_CHOICE
 set "TARGET_PROJ="
@@ -51,6 +52,7 @@ if "%CHOICE%"=="14" set "TARGET_PROJ=1.21.1-neoforge"
 if "%CHOICE%"=="15" set "TARGET_PROJ=1.21.1-forge"
 if "%CHOICE%"=="16" set "TARGET_PROJ=1.20.1"
 if "%CHOICE%"=="17" set "TARGET_PROJ=1.20.1-forge"
+if "%CHOICE%"=="18" set "TARGET_PROJ=26.4"
 if "%CHOICE%"=="0"  exit /b 0
 
 if not defined TARGET_PROJ set "TARGET_PROJ=%CHOICE%"

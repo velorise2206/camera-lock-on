@@ -239,13 +239,24 @@ public final class ThirdPersonCameraSettingsScreen extends Screen {
     }
 
     @Override
+//? if >=26.4 {
+//    public void extractRenderState(GuiGraphicsExtractor graphics) {
+//        int mouseX = graphics.mouseX();
+//        int mouseY = graphics.mouseY();
+//        float partialTick = graphics.partialTicks();
+//?} else {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+//?}
         // With no loaded world there is no scene render to clear the framebuffer.
         // Use an opaque fallback so dragged preview frames and parent widgets cannot persist.
         if (this.minecraft == null || this.minecraft.level == null) {
             graphics.fill(0, 0, this.width, this.height, 0xFF101218);
         }
+//? if >=26.4 {
+//        super.extractRenderState(graphics);
+//?} else {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+//?}
     }
 
     private static final class ValueSlider extends AbstractSliderButton {

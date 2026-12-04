@@ -2,7 +2,7 @@ val targetJavaVer = (project.property("java_version") as String).toInt()
 val mcVer = project.property("minecraft_version").toString()
 val minLoaderVersion = project.findProperty("min_loader_version")?.toString() ?: project.property("loader_version").toString()
 val packFormat = if (mcVer == "1.20.1") "15" else "34"
-val neoforgeIconKey = if (mcVer in setOf("26.2", "26.3")) "iconFile" else "logoFile"
+val neoforgeIconKey = if (mcVer in setOf("26.2", "26.3", "26.4") || mcVer.startsWith("26.4-")) "iconFile" else "logoFile"
 val isForge = project.name.endsWith("-forge")
 // Forge 26.x bundles mixin-0.8.7 whose CompatibilityLevel enum maxes out at JAVA_21.
 val mixinJavaLevel = if (isForge && targetJavaVer >= 25) "JAVA_21" else "JAVA_$targetJavaVer"

@@ -1,4 +1,4 @@
-//? if =26.3 || =26.2 || =26.1 {
+//? if >=26.1 {
 package com.velorise.cameralockon.mixin;
 
 import com.velorise.cameralockon.ThirdPersonAimResolver;

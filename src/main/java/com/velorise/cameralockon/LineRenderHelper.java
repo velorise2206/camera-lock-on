@@ -8,6 +8,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
 //?}
 import com.mojang.blaze3d.vertex.VertexConsumer;
 //? if >=26.3 {
+//? if >=26.4 {
+//import com.mojang.renderpearl.api.GpuFormat;
+//import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
+//?}
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 //?} else {
@@ -29,6 +33,12 @@ import java.util.OptionalDouble;
 import java.util.function.Consumer;
 
 final class LineRenderHelper {
+//? if >=26.4 {
+//    private static final RenderPassLayout PASS_LAYOUT_COLOR_DEPTH =
+//            RenderPassLayout.simple("camera_lockon_lines", GpuFormat.RGBA8_UNORM, 1, GpuFormat.D32_FLOAT);
+//    private static final RenderPassLayout PASS_LAYOUT_COLOR_ONLY =
+//            RenderPassLayout.simple("camera_lockon_lines", GpuFormat.RGBA8_UNORM, 1);
+//?}
     private LineRenderHelper() {}
 
     static void drawLines(Minecraft minecraft, Consumer<VertexConsumer> drawer) {
@@ -47,11 +57,17 @@ final class LineRenderHelper {
             if (colorView == null) return;
             GpuTextureView depthView = target.getDepthTextureView();
             PreparedRenderType prepared = renderType.prepare();
+//? if >=26.4 {
+//            RenderPassLayout passLayout = depthView != null ? PASS_LAYOUT_COLOR_DEPTH : PASS_LAYOUT_COLOR_ONLY;
+//            try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
+//                    () -> "camera_lockon_lines", passLayout, colorView, Optional.empty(), depthView, OptionalDouble.empty())) {
+//?} else {
             try (RenderPass pass = depthView != null
                     ? RenderSystem.getDevice().createCommandEncoder().createRenderPass(
                             () -> "camera_lockon_lines", colorView, Optional.empty(), depthView, OptionalDouble.empty())
                     : RenderSystem.getDevice().createCommandEncoder().createRenderPass(
                             () -> "camera_lockon_lines", colorView, Optional.empty())) {
+//?}
                 prepared.drawFromBuffer(executeInfo, pass);
 //?} else {
 //            if (executeInfo != null) {

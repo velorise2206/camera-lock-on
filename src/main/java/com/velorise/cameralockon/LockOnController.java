@@ -705,9 +705,16 @@ public final class LockOnController {
             break;
         }
         lockMouseWasDown = down;
-//? if >=26.3 {
     }
 
+//? if >=26.4 {
+//    private static boolean isMouseButtonDown(Minecraft minecraft, int button) {
+//        if (button < 1 || button > 31) return false;
+//        return (org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null)
+//                & (1 << (button - 1))) != 0;
+//    }
+//
+//?} elif >=26.3 {
     private static boolean isMouseButtonDown(Minecraft minecraft, int button) {
         if (button == InputConstants.MOUSE_BUTTON_LEFT) return minecraft.mouseHandler.isLeftPressed();
         if (button == InputConstants.MOUSE_BUTTON_RIGHT) return minecraft.mouseHandler.isRightPressed();
@@ -715,9 +722,6 @@ public final class LockOnController {
         return false;
     }
 
-//?} else {
-//    }
-//
 //?}
     private static void handleSwitchTargetKey(LocalPlayer player, ClientLevel level) {
 //? if >=1.21.11 {

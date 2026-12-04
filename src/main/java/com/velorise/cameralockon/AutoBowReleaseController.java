@@ -109,7 +109,10 @@ public final class AutoBowReleaseController {
 
     private static boolean isUsePhysicallyHeld(Minecraft minecraft) {
         if (minecraft.options.keyUse.isDown()) return true;
-//? if >=26.3 {
+//? if >=26.4 {
+//        return (org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null)
+//                & org.lwjgl.sdl.SDLMouse.SDL_BUTTON_RMASK) != 0;
+//?} elif >=26.3 {
         return minecraft.mouseHandler.isRightPressed();
 //?} elif >=1.21.11 {
 //        long window = minecraft.getWindow().handle();
