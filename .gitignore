@@ -3,19 +3,28 @@
 
 build/
 **/build/
+versions/*/build/
+versions/*/run/
 
 bin/
 **/bin/
+out/
 
 run/
 **/run/
 
 .idea/
+*.iml
+*.ipr
+*.iws
 .vscode/
 .eclipse/
 
 *.log
 *.class
 mods/
+**/mods/
 release-jars/
 mats/
+.DS_Store
+Thumbs.db
