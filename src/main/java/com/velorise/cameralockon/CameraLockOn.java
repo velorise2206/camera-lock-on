@@ -481,7 +481,7 @@ public final class CameraLockOn implements ClientModInitializer {
 //        }
 //    }
 //}
-//?} elif neoforge && >=1.21.11 && <=26.3 {
+//?} elif neoforge && >=1.21.11 {
 //package com.velorise.cameralockon;
 //
 //import net.neoforged.api.distmarker.Dist;

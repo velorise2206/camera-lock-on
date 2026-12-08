@@ -1,4 +1,4 @@
-//? if neoforge && >=26.1 && <=26.3 {
+//? if neoforge && >=26.1 {
 //package com.velorise.cameralockon;
 //
 //import net.minecraft.client.KeyMapping;

@@ -60,7 +60,7 @@ public final class PlatformBridge {
 //        return part.getClass().getSimpleName().contains("PartEntity");
 //    }
 //}
-//?} elif neoforge && >=1.21.11 && <=26.3 {
+//?} elif neoforge && >=1.21.11 {
 //package com.velorise.cameralockon;
 //
 //import net.minecraft.tags.ItemTags;
