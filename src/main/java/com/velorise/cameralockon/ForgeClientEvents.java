@@ -1,4 +1,4 @@
-//? if forge && >=26.3 && <=26.3 {
+//? if forge && >=26.3 {
 //package com.velorise.cameralockon;
 //
 //import net.minecraft.client.KeyMapping;

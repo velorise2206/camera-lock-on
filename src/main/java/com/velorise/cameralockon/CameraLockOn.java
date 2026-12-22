@@ -531,7 +531,7 @@ public final class CameraLockOn implements ClientModInitializer {
 //        }
 //    }
 //}
-//?} elif forge && >=1.21.11 && <=26.3 {
+//?} elif forge && >=1.21.11 {
 //package com.velorise.cameralockon;
 //
 //import net.minecraftforge.api.distmarker.Dist;

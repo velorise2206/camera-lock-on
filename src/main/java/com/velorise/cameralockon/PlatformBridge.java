@@ -138,7 +138,7 @@ public final class PlatformBridge {
 //        return part instanceof PartEntity<?>;
 //    }
 //}
-//?} elif forge && >=1.21.11 && <=26.3 {
+//?} elif forge && >=1.21.11 {
 //package com.velorise.cameralockon;
 //
 //import net.minecraft.tags.ItemTags;
