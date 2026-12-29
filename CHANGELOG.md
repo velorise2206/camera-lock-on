@@ -4,6 +4,16 @@ All notable changes to **Camera Lock-On** are documented in this file.
 
 ---
 
+## [2.0.5] - 2026-12-29
+
+> **Note:** This hotfix targets Minecraft `1.21.11`–`26.4.1` (Fabric, NeoForge & Forge). Earlier Minecraft versions (`1.20.1` and `1.21.1`) are unaffected and remain on `2.0.3`.
+
+### Fixed
+- **Safe Server Confirmation Screen Double-Blur Crash (`1.21.11`–`26.4.1`)**: Removed the redundant manual `extractBackground(...)` call inside `SafeServerConfirmScreen.extractRenderState(...)`, fixing `java.lang.IllegalStateException: Can only blur once per frame` when opening the Safe Server dialog on Minecraft `1.21.11` through `26.4.1` across Fabric, NeoForge, and Forge.
+- **Minecraft `26.4` / `26.4.1` `GameRendererMixin` Target Signature (Fabric, NeoForge & Forge)**: Split the `>=26.4` branch in `GameRendererMixin` to target Minecraft `26.4`'s 5-argument `LevelRenderer.render(..., GpuBufferSlice, boolean)` method instead of `26.3`'s 7-argument signature, preventing mixin injection crashes on `26.4` / `26.4.1`.
+
+---
+
 ## [2.0.4] - 2026-12-29
 
 > **Note:** This maintenance release targets Minecraft `26.1`–`26.4.1` (Fabric) and Minecraft `26.4` / `26.4.1` (NeoForge). Earlier versions and unaffected loaders remain on `2.0.3`.

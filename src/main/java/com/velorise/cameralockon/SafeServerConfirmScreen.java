@@ -223,11 +223,9 @@ public class SafeServerConfirmScreen extends Screen {
 //?} else {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 //?}
-//? if >=26.4 {
-//        this.extractBackground(graphics);
-//?} elif >=1.21.1 {
-        this.extractBackground(graphics, mouseX, mouseY, partialTick);
-//?} elif <1.21.1 {
+        // In >=1.21.11, Screen.extractRenderStateWithTooltipAndSubtitles already calls extractBackground before extractRenderState.
+        // In 1.21.1, super.render already calls this.renderBackground first. Only 1.20.1 (<1.21.1) needs a manual call.
+//? if <1.21.1 {
 //        this.renderBackground(graphics);
 //?}
 //? if >=26.4 {
