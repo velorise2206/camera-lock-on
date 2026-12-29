@@ -17,6 +17,9 @@
   "entrypoints": {
     "client": [
       "com.velorise.cameralockon.CameraLockOn"
+    ],
+    "modmenu": [
+      "com.velorise.cameralockon.ModMenuIntegration"
     ]
   },
   "mixins": [
@@ -27,5 +30,8 @@
     "minecraft": "${minecraft_dep}",
     "java": ">=${java_version}",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }

@@ -36,26 +36,6 @@ apply(from = rootProject.file("gradle/common.gradle.kts"))
 
 tasks.named<ProcessResources>("processResources") {
 	exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml")
-	doLast {
-		val fabricModJson = destinationDir.resolve("fabric.mod.json")
-		if (fabricModJson.isFile) {
-			var text = fabricModJson.readText(Charsets.UTF_8)
-			if (!text.contains("\"modmenu\"")) {
-				text = text.replace(
-					"\"com.velorise.cameralockon.CameraLockOn\"\n    ]",
-					"\"com.velorise.cameralockon.CameraLockOn\"\n    ],\n    \"modmenu\": [\n      \"com.velorise.cameralockon.ModMenuIntegration\"\n    ]"
-				).replace(
-					"\"com.velorise.cameralockon.CameraLockOn\"\r\n    ]",
-					"\"com.velorise.cameralockon.CameraLockOn\"\r\n    ],\r\n    \"modmenu\": [\r\n      \"com.velorise.cameralockon.ModMenuIntegration\"\r\n    ]"
-				)
-				text = text.replaceFirst(
-					Regex("\"fabric-api\":\\s*\"\\*\"\\s*\\}\\s*\\}\\s*$"),
-					"\"fabric-api\": \"*\"\n  },\n  \"suggests\": {\n    \"modmenu\": \"*\"\n  }\n}"
-				)
-				fabricModJson.writeText(text, Charsets.UTF_8)
-			}
-		}
-	}
 }
 
 sourceSets.configureEach {

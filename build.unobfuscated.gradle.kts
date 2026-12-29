@@ -6,6 +6,10 @@ version = "${property("mod_version")}+fabric-${sc.current.version}"
 group = property("mod_group") as String
 base.archivesName = "camera-lock-on"
 
+repositories {
+	maven("https://maven.terraformersmc.com/releases/") { name = "TerraformersMC" }
+}
+
 loom {
 	mods {
 		register("camera_lockon") {
@@ -24,13 +28,15 @@ dependencies {
 	minecraft("com.mojang:minecraft:${property("minecraft_version")}")
 	implementation("net.fabricmc:fabric-loader:${property("loader_version")}")
 	implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+	compileOnly("com.terraformersmc:modmenu:${property("modmenu_version")}") {
+		isTransitive = false
+	}
 }
 
 apply(from = rootProject.file("gradle/common.gradle.kts"))
 
 sourceSets.configureEach {
 	java.exclude(
-		"com/velorise/cameralockon/ModMenuIntegration.java",
 		"com/velorise/cameralockon/ForgeClientEvents.java",
 		"com/velorise/cameralockon/NeoForgeClientEvents.java",
 	)

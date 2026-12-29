@@ -4,6 +4,18 @@ All notable changes to **Camera Lock-On** are documented in this file.
 
 ---
 
+## [2.0.4] - 2026-12-29
+
+> **Note:** This maintenance release targets Minecraft `26.1`–`26.4.1` (Fabric) and Minecraft `26.4` / `26.4.1` (NeoForge). Earlier versions and unaffected loaders remain on `2.0.3`.
+
+### Added
+- **Mod Menu Config Integration (`26.1`–`26.4` Fabric)**: Re-enabled optional Mod Menu integration (`ModMenuIntegration`) and `fabric.mod.json` entrypoint/suggestion across all unobfuscated Fabric editions (`26.1`–`26.4.1`), restoring the in-game Mods-list Settings button when Mod Menu is installed.
+
+### Fixed
+- **NeoForge `26.4` / `26.4.1` Startup Crash (`RenderHudEvent.Post`)**: Updated the NeoForge `26.4` edition to target `26.4.1.7-beta` (range `[26.4.0.34-beta,26.5)`), migrating HUD rendering in `NeoForgeClientEvents` from the removed `RenderGuiEvent.Post` to `RenderHudEvent.Post` and matching `26.4.1` `iconFile` metadata handling.
+
+---
+
 ## [2.0.3] — Multi-Loader `common/` Refactor, 17 Ports & Target Outline
 
 - **Multi-Loader `common/` Architecture:** Extracted all 38 shared gameplay, targeting, projectile assist, HUD, preset, and config screen classes per version into `<version>/common/` with a thin per-loader `PlatformBridge` and unified JSON `CameraLockOnConfig`.
